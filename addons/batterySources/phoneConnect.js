@@ -18,7 +18,7 @@ const LOW_PERCENTAGE = 20;
 const REFRESH_DELAY = 100;
 
 const describe = (phone) => {
-    const { BatteryLevel: percentage, Charging: charging } = phone.Status ?? {};
+    const { battery_level: percentage, charging } = phone.Status ?? {};
     let state = UPower.DeviceState.UNKNOWN;
     if (charging === true) {
         state = percentage >= 100 ? UPower.DeviceState.FULLY_CHARGED : UPower.DeviceState.CHARGING;
@@ -96,7 +96,7 @@ export class PhoneConnectSource {
 
         this._setDevices(Object.values(objects)
             .map(interfaces => interfaces[PHONE])
-            .filter(phone => typeof phone?.Status?.BatteryLevel === 'number')
+            .filter(phone => typeof phone?.Status?.battery_level === 'number')
             .map(describe));
     }
 

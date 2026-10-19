@@ -17,8 +17,8 @@ const PHONE_XML = `
   </interface>
 </node>`;
 const status = (level, charging) => ({
-    ...(level === null ? {} : { BatteryLevel: new GLib.Variant('y', level) }),
-    Charging: new GLib.Variant('b', charging),
+    ...(level === null ? {} : { battery_level: new GLib.Variant('y', level) }),
+    charging: new GLib.Variant('b', charging),
 });
 
 const connection = Gio.DBusConnection.new_for_address_sync(
